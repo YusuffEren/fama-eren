@@ -18,6 +18,12 @@ export const BOOK_PALETTE = [
 ];
 
 export const SECTIONS = {
+  fama: {
+    id: 'fama',
+    label: 'FAMA',
+    subtitle: 'Kişisel Kitaplık Koleksiyonum',
+    color: '#e0b865'
+  },
   turk: {
     id: 'turk',
     label: 'Türk Edebiyatı',
@@ -70,6 +76,7 @@ export const SECTIONS = {
 
 // Default genre summaries & quotes used cleanly when an entry only provides [title, author, year, pages]
 const GENRE_FALLBACK_SUMMARIES = {
+  fama: (t, a) => `${a} tarafından kaleme alınan "${t}", FAMA kişisel kitaplığının seçkin eserlerinden biridir.`,
   turk: (t, a) => `${a} tarafından kaleme alınan "${t}", Türk edebiyatının insanı, belleği ve toplumsal dokuyu incelikle işleyen seçkin eserlerinden biridir.`,
   klasik: (t, a) => `${a} imzalı "${t}", çağını aşan anlatımı ve derin karakter çözümlemeleriyle dünya edebiyatının temel taşları arasında yer alır.`,
   bilimkurgu: (t, a) => `${a} tarafından yaratılan "${t}", hayal gücünün sınırlarını zorlayan özgün evreniyle bilim kurgu ve fantastik edebiyatın kült eserlerindendir.`,
@@ -81,6 +88,11 @@ const GENRE_FALLBACK_SUMMARIES = {
 };
 
 const GENRE_FALLBACK_QUOTES = {
+  fama: [
+    'Bir insanın kitaplığı, zihninin ve yolculuğunun en dürüst haritasıdır.',
+    'Raflarda yan yana duran her kitap, hayatın farklı bir mevsiminden kalan izdir.',
+    'Okunan her sayfa, yeni bir şehre ve yeni bir düşünceye açılan kapıdır.'
+  ],
   turk: [
     'Her iyi kitap, insanın kendi içine açtığı sessiz bir penceredir.',
     'Kelimeler zamanı durduramaz ama hatırlanmaya değer olanı korur.',
@@ -123,9 +135,139 @@ const GENRE_FALLBACK_QUOTES = {
   ]
 };
 
-// Format: [title, author, year, pages, optionalSummary, optionalQuote]
-// Strictly curated 100% unique real books across 8 wings (~670+ distinct titles!)
+// Format: [title, author, year, pages, optionalSummary, optionalQuote, optionalColor, optionalAccent]
+// FAMA is placed FIRST so every book from the user's real shelves lives exclusively on the FAMA shelf (zero duplicates elsewhere!).
 const RAW_CATALOG = {
+  fama: [
+    // --- Fotoğraf 1: Şehir Planlama, Mimarlık, Tarih & Seçkiler (17 kitap) ---
+    ['Modernleşen Türkiye’nin Tarihi', 'Erik Jan Zürcher', 1993, 520, 'Osmanlı’nın son döneminden çağdaş Türkiye’ye siyasal, toplumsal ve ekonomik dönüşümün kapsamlı tarihi.', 'Tarihi anlamak, bugünün haritasını berrak biçimde okumaktır.', '#224242', '#e8dec5'],
+    ['Kör Baykuş', 'Sadık Hidayet', 1937, 112, 'İran edebiyatının hipnotik, düşsel ve derin psikolojik monoloğu.', 'Gölgeler bazen duvarda bizden daha gerçek durur.', '#8f1b24', '#f2dfd3'],
+    ['Sûfîlerin Edepleri', 'Ebû Abdurrahman es-Sülemî', 1000, 176, 'Tasavvuf geleneğinde insan ilişkileri, nezaket ve içsel terbiyenin kadim ilkeleri.', 'Edep, kalbin inceliğinin davranışa yansımasıdır.', '#1b1a1d', '#d9b56c'],
+    ['Mösyö İbrahim ve Kur’an’ın Çiçekleri', 'Eric-Emmanuel Schmitt', 2001, 96, 'Paris’te genç Momo ile bilge bakkal Mösyö İbrahim arasında kurulan sıcacık dostluk ve bilgelik öyküsü.', 'Gülümsemek, insanın dünyaya verebileceği en zahmetsiz hediyedir.', '#1c4078', '#e8e2d2'],
+    ['Günler Aylar Yıllar', 'Yan Lianke', 1997, 152, 'Kuraklıkla terk edilen bir köyde yaşlı bir adam ile kör köpeğinin doğaya ve zamana karşı direnişi.', 'Umut, en kurak toprakta bile tek bir filizle yaşar.', '#c8c3b6', '#2b241c'],
+    ['Erkeksiz Kadınlar', 'Shahrnush Parsipur', 1989, 136, 'Tahran’ın dışındaki büyülü bir bahçede özgürlüklerini arayan beş kadının büyülü gerçekçi hikâyesi.', 'Özgürlük, insanın kendi hikâyesini yazmaya karar verdiği an başlar.', '#dacfc6', '#332420'],
+    ['Cinsiyet Belası', 'Judith Butler', 1990, 272, 'Toplumsal cinsiyet, kimlik ve performativite kavramlarını derinden dönüştüren çağdaş felsefe klasiği.', 'Kimlik, sabit bir kalıp değil, sürekli yeniden kurulan bir eylemdir.', '#585c5e', '#ece6da'],
+    ['Şehir ve Bölge Planlamaya Giriş', 'Aliye Ahu Gülümser', 2018, 340, 'Kentsel mekân, bölge planlama kuramları ve çağdaş şehircilik ilkelerine kapsamlı giriş.', 'İyi planlanmış bir şehir, insanlarının yaşam ritmine nefes açar.', '#192338', '#e5ddc8'],
+    ['Şehirlerin Tarihi', 'Andrew Lees', 2015, 312, 'Antik Mezopotamya’dan modern metropollere kent uygarlığının beş bin yıllık serüveni.', 'Şehirler, insanlığın ortak hafızasının taşa ve sokağa işlenmiş halidir.', '#b52230', '#f5eee4'],
+    ['Kent İmgesi', 'Kevin Lynch', 1960, 224, 'İnsanların şehirleri zihinlerinde yollar, sınırlar, bölgeler, düğüm noktaları ve işaret öğeleriyle nasıl okuduğunun başyapıtı.', 'Okunabilir bir kent, insana yalnızca yön değil, duygusal güven de verir.', '#963b22', '#f7e5c1'],
+    ['Coğrafi Planlama', 'Mesut Doğan, Mustafa Köse & Fatih Ayhan', 2020, 410, 'Doğal çevre, yerleşim coğrafyası ve mekânsal planlama ilişkisini bütüncül ele alan başvuru eseri.', 'Mekânı doğru planlamak, önce coğrafyayı dinlemekle başlar.', '#1e4a35', '#e9e2ce'],
+    ['Türk Mimarisinin Ana Unsurları', 'Reşit Saffet Atabinen', 1956, 220, 'Türk mimarlık geleneğinin kubbe, avlu, oran ve estetik ilkelerini inceleyen klasik çalışma.', 'Mimari, bir kültürün taşla yazdığı en kalıcı şiirdir.', '#cab874', '#261d0e'],
+    ['Kentsel Planlamada Standartlar', 'Melih Ersoy', 2015, 368, 'Donatı alanları, ulaşım, yoğunluk ve kentsel tasarım standartlarını bir araya getiren temel şehircilik kaynağı.', 'Ölçü ve denge, yaşanabilir kentlerin görünmez omurgasıdır.', '#1a1c20', '#e6dfd0'],
+    ['Kentsel Planlama Ansiklopedik Sözlük', 'Melih Ersoy', 2012, 464, 'Şehircilik, imar, kentsel tasarım ve bölge planlama kavramlarının kapsamlı ansiklopedik sözlüğü.', 'Doğru kavramlar, doğru mekân tasarımının ilk adımıdır.', '#1e2026', '#e0b96e'],
+    ['Hafıza ve Miras: Fatih’in Edebiyat Durakları', 'Turgay Anar', 2021, 352, 'Tarihi yarımadanın kalbi Fatih’in kahvehaneleri, konakları ve sokaklarında Türk edebiyatının izleri.', 'Bazı sokaklar yalnızca taş değil, romanların ve şiirlerin hatırasını taşır.', '#6e1f2d', '#f1e4cf'],
+    ['İstanbul’un 100 Cadde ve Sokağı', 'Asım Fahri', 2011, 216, 'İstanbul’un hafızasında derin iz bırakan yüz tarihi cadde ve sokağın hikâyesi.', 'Bir şehri gerçekten tanımak için onun sokak isimlerini dinlemek gerekir.', '#dfd9cc', '#25211c'],
+    ['Mimar Sinan’ın İstanbul’u', 'Haldun Hürel', 2014, 384, 'Koca Sinan’ın İstanbul siluetini biçimlendiren camileri, külliyeleri, köprüleri ve su kemerleri.', 'Sinan’ın eserleri, İstanbul’un gökyüzüyle kurduğu en zarif diyalogdur.', '#756e45', '#f5ebd1'],
+
+    // --- Fotoğraf 2 Üst Raf: Hasan Âli Yücel Klasikleri (12 kitap) ---
+    ['Suç ve Ceza', 'Fyodor Dostoyevski', 1866, 687, 'Raskolnikov’un işlediği cinayet sonrası vicdan, ahlak ve kefaret kıskacındaki sarsıcı ruhsal yolculuğu.', 'Acı ve ıstırap, büyük bir zekâ ve derin bir kalp için her zaman kaçınılmazdır.', '#dad3c5', '#231e19'],
+    ['Beyaz Geceler', 'Fyodor Dostoyevski', 1848, 96, 'Petersburg’un aydınlık yaz gecelerinde hayalperest bir genç ile Nastenka’nın dört gecelik dokunaklı hikâyesi.', 'Koca bir mutluluk anı! İnsanın bütün bir ömrüne yetmez mi bu?', '#dbd4c7', '#231e19'],
+    ['Hamlet', 'William Shakespeare', 1603, 216, 'Danimarka Prensi Hamlet’in intikam, şüphe, adalet ve varoluş üzerine ölümsüz tragedyası.', 'Olmak ya da olmamak, işte bütün mesele bu.', '#d8d1c2', '#231e19'],
+    ['Sokrates’in Savunması', 'Platon', -399, 96, 'Hakikat ve sorgulayan yaşam uğruna ölümden korkmayan Sokrates’in ölümsüz mahkeme konuşması.', 'Sorgulanmamış bir hayat, yaşanmaya değer değildir.', '#dcd5c8', '#231e19'],
+    ['İdeal Devlet (El-Medinetü’l-Fâzıla)', 'Fârâbî', 948, 176, 'Erdemli toplum, bilgelik ve mutluluk üzerine İslam felsefesinin kurucu siyaset klasiği.', 'Erdemli şehir, insanlarının birbirine hakikat ve iyilikte yardım ettiği şehirdir.', '#d6cfc0', '#231e19'],
+    ['Kendime Düşünceler', 'Marcus Aurelius', 180, 192, 'Roma İmparatoru’nun savaş çadırında kendi ruhuna yazdığı zamansız Stoacı bilgelik notları.', 'Düşüncelerinin rengi neyse, ruhunun rengi de odur.', '#dad3c4', '#231e19'],
+    ['Hayy bin Yakzan', 'İbn Tufeyl', 1160, 144, 'Issız bir adada tek başına büyüyerek akıl ve gözlemle hakikate ulaşan Hayy’ın felsefi romanı.', 'Hakikate giden yol, doğayı ve kendi varlığını derinlemesine tefekkür etmekten geçer.', '#d8d1c3', '#231e19'],
+    ['Romeo ve Juliet', 'William Shakespeare', 1597, 168, 'Verona’nın iki düşman ailesi arasında yeşeren dünyanın en ünlü trajik aşk öyküsü.', 'Gülün adı başka olsaydı da yine aynı güzellikte kokardı.', '#dbd4c6', '#231e19'],
+    ['Bir İdam Mahkûmunun Son Günü', 'Victor Hugo', 1829, 136, 'Ölüm cezasının insan ruhundaki dehşetini bir mahkûmun son saatlerindeki günlüğüyle anlatan çarpıcı klasik.', 'Yaşam, her nefesin değerini onu kaybetme eşiğinde anladığımız bir mucizedir.', '#d7d0c2', '#231e19'],
+    ['İçsel Huzur İyi Yaşamın Kapısıdır', 'Epiktetos', 125, 144, 'Kontrol edebildiklerimiz ile edemediklerimizi ayırarak dinginliğe ulaşmanın Stoacı rehberi.', 'Bizi sarsan olaylar değil, o olaylara dair yargılarımızdır.', '#dad3c5', '#231e19'],
+    ['Genç Werther’in Acıları', 'Johann Wolfgang von Goethe', 1774, 168, 'Romantik dönemi başlatan, genç Werther’in Lotte’ye duyduğu yoğun tutku ve melankoli mektupları.', 'İnsan kalbi hem en büyük coşkunun hem en derin hüznün beşiğidir.', '#dbd4c6', '#231e19'],
+    ['Mutlu Yaşam Üzerine', 'Seneca', 58, 96, 'Erdem, ölçülülük ve gerçek mutluluğun dışsal zenginlikten bağımsız doğası üzerine Stoacı metin.', 'Mutlu yaşam, kendi doğasıyla uyum içinde olan yaşamdır.', '#dad3c5', '#231e19'],
+
+    // --- Fotoğraf 2 Üst Raf: İş Bankası Modern Klasikler (8 kitap) ---
+    ['Ay Işığı Sokağı', 'Stefan Zweig', 1922, 80, 'Bir liman kentinin sisli sokağında tutku, pişmanlık ve insan kalbinin kırılganlığı üzerine incelikli öyküler.', 'Bazı geceler insanın bütün geçmişini tek bir sokakta önüne serer.', '#e6e2d8', '#24201c'],
+    ['Babaya Mektup', 'Franz Kafka', 1919, 88, 'Kafka’nın babasıyla kuramadığı bağı, korkuyu ve kırılganlığını anlattığı sarsıcı iç döküş.', 'Korku bazen bir insanla aramızdaki en yüksek duvara dönüşür.', '#e8e4da', '#24201c'],
+    ['Satranç', 'Stefan Zweig', 1942, 84, 'Bir yolcu gemisinde dünya satranç şampiyonu ile zihnini satrançla ayakta tutmuş Dr. B.’nin düellosu.', 'Zihin, karanlıkta kaldığında kendi dünyalarını kurar.', '#e5e1d7', '#24201c'],
+    ['Amok Koşucusu', 'Stefan Zweig', 1922, 76, 'Gemi güvertesinde gece yarısı bir doktorun takıntı, gurur ve kefaret dolu itirafı.', 'İnsan bazen tek bir kararın ağırlığını ömür boyu taşır.', '#e6e2d8', '#24201c'],
+    ['Korku', 'Stefan Zweig', 1920, 80, 'Suçluluk duygusunun ve gizli bir şantajın insan zihninde yarattığı gerilimin ustaca psikolojik anlatısı.', 'Korku, gerçeğin kendisinden çoğu zaman daha ağırdır.', '#e7e3d9', '#24201c'],
+    ['Otomatik Portakal', 'Anthony Burgess', 1962, 184, 'Özgür irade, şiddet ve devletin insan zihnini koşullandırma sınırlarını sorgulayan kült distopya.', 'İyilik seçilebilirse iyiliktir; seçme özgürlüğü olmayan insan bir makinedir.', '#e8e4db', '#7d1b22'],
+    ['Bilinmeyen Bir Kadının Mektubu', 'Stefan Zweig', 1922, 72, 'Ömrü boyunca karşılıksız bir sevdayı sessizce taşıyan bir kadının unutulmaz son mektubu.', 'Sana, beni hiç tanımamış olan sana...', '#e6e2d8', '#7d1b22'],
+    ['Olağanüstü Bir Gece', 'Stefan Zweig', 1922, 84, 'Duygularını yitirmiş bir aristokratın tek bir gecede hayatın sıcaklığını yeniden keşfedişi.', 'İnsan kendini kaybettiği gece, bazen ilk kez gerçekten bulur.', '#e5e1d7', '#1f4a4f'],
+
+    // --- Fotoğraf 2 Üst Raf: Can Yayınları & Dünya Edebiyatı (18 kitap) ---
+    ['Bahar Karları', 'Yukio Mişima', 1969, 416, '20. yüzyıl başı Japonya’sında Kiyoaki ile Satoko’nun zarafet, gelenek ve yasak tutkuyla örülü trajik aşkı.', 'Güzellik, geçici olduğu ölçüde insanın kalbinde derin iz bırakır.', '#31333b', '#eae3d2'],
+    ['Prens', 'Niccolò Machiavelli', 1532, 144, 'Rönesans İtalya’sında siyaset sanatı, iktidar ve devlet yönetimi üzerine keskin gözlemler.', 'Talih, hazırlıklı olan zihinlerin yanında durur.', '#c3bfb5', '#22201d'],
+    ['Dava', 'Franz Kafka', 1925, 256, 'Suçunu bile bilmeden gizemli bir mahkemece yargılanan Josef K.’nın bürokrasi kabusu.', 'Mantık kuşkusuz sarsılmazdır, ama yaşamak isteyen bir insana direnemez.', '#b5c8d6', '#1c2630'],
+    ['1984', 'George Orwell', 1949, 352, 'Büyük Birader’in gözetimi altında hakikatin, dilin ve hafızanın yeniden yazıldığı zamansız distopya.', 'Geçmişi kontrol eden geleceği kontrol eder; bugünü kontrol eden geçmişi kontrol eder.', '#17181c', '#f0ebe0'],
+    ['Yabancı', 'Albert Camus', 1942, 128, 'Meursault’nun güneşin kör edici ışığı altında toplumsal kurallara ve anlamsızlığa kayıtsız kalışı.', 'Kışın ortasında, içimde yenilmez bir yaz olduğunu öğrendim.', '#1b1d21', '#ebe6da'],
+    ['Hayvan Çiftliği', 'George Orwell', 1945, 152, 'Eşitlik hayaliyle başlayan bir devrimin güce yenik düşüşünün keskin ve unutulmaz alegorisi.', 'Bütün hayvanlar eşittir ama bazı hayvanlar öbürlerinden daha eşittir.', '#e8e5dd', '#23201c'],
+    ['Anayurt Oteli', 'Yusuf Atılgan', 1973, 152, 'İstasyon yakınındaki sessiz bir otelin kâtibi Zebercet’in tek gecelik bir konuğu bekleyişiyle çözülen zihni.', 'Beklemek, bazen zamanın kendisinden bile uzun sürer.', '#c5c0ae', '#2b241d'],
+    ['Kırmızı Pazartesi', 'Gabriel García Márquez', 1981, 120, 'Herkesin bildiği ama kimsenin engellemediği bir cinayetin dakika dakika gerilimli kroniği.', 'Göz göre göre gelen felaketlere susmak, kaderin en ağır suç ortaklığıdır.', '#b88856', '#26170b'],
+    ['Fareler ve İnsanlar', 'John Steinbeck', 1937, 128, 'Büyük Buhran döneminde George ile Lennie’nin küçük bir çiftlik hayali ve kırılgan dostluğu.', 'İnsanların birbirine ihtiyacı vardır; yalnızlık insanı hasta eder.', '#e7e4dc', '#24201b'],
+    ['İnci', 'John Steinbeck', 1947, 112, 'Yoksul balıkçı Kino’nun bulduğu dev incinin umut ile açgözlülük arasındaki sarsıcı sınavı.', 'Bazen en büyük zenginlik sandığımız şey, elimizdeki huzuru alır götürür.', '#e6e3db', '#24201b'],
+    ['Canistan', 'Yusuf Atılgan', 2000, 128, 'Yusuf Atılgan’ın yarım kalmış son romanı; Anadolu kasabasında hafıza, toprak ve insan ilişkileri.', 'Yarım kalan hikâyeler bile büyük bir yazarın sesini eksiksiz taşır.', '#85572c', '#f3e3c6'],
+    ['Kızıl Veba', 'Jack London', 1912, 96, 'Büyük bir salgın sonrası uygarlığın çöküşünü yaşlı bir profesörün torunlarına anlattığı erken dönem distopya.', 'Uygarlık, sandığımızdan çok daha ince bir buz tabakasının üzerinde yürür.', '#e7e4dc', '#25211c'],
+    ['Komünist Manifesto', 'Karl Marx & Friedrich Engels', 1848, 104, 'Sanayi çağının sınıf çatışmalarını ve modern siyaset tarihini derinden etkileyen 1848 tarihli metin.', 'Tarih, insan emeğinin ve toplumsal dönüşümlerin aynasıdır.', '#bcb9b0', '#23201c'],
+    ['Dönüşüm', 'Franz Kafka', 1915, 104, 'Bir sabah dev bir böceğe dönüşerek uyanan Gregor Samsa üzerinden yabancılaşmanın çarpıcı öyküsü.', 'Bir sabah huzursuz düşlerden uyandığında kendini yatağında bambaşka bir şeye dönüşmüş buldu.', '#b5b6b8', '#1f2024'],
+    ['Beyaz Gemi', 'Cengiz Aytmatov', 1970, 160, 'Isık Gölü kıyısında dedesinin masallarıyla büyüyen küçük bir çocuğun berrak ve hüzünlü dünyası.', 'İnsan masallarını kaybettiği gün, dünyası da sessizce daralır.', '#e6e3db', '#25211c'],
+    ['İnsancıklar', 'Fyodor Dostoyevski', 1846, 192, 'Makar Devuşkin ile Varvara’nın yoksulluk içindeki onurlu ve dokunaklı mektuplaşmaları.', 'En yoksul odada bile büyük bir insan onuru yaşayabilir.', '#e7e4dc', '#24201c'],
+    ['Koku', 'Patrick Süskind', 1985, 264, '18. yüzyıl Paris’inde olağanüstü koku alma duyusuyla doğan Jean-Baptiste Grenouille’un tekinsiz hikâyesi.', 'Kokulara hükmeden, insanların kalbine de hükmeder.', '#ebe8e0', '#2b1c1c'],
+    ['Ecce Homo', 'Friedrich Nietzsche', 1888, 144, 'Nietzsche’nin kendi eserlerini, felsefesini ve "kişi nasıl kendisi olur" sorusunu anlattığı otobiyografik metin.', 'Kendin ol; bütün yolların sonunda varacağın yer orasıdır.', '#e7e4dc', '#231f1b'],
+
+    // --- Fotoğraf 2 Üst Raf Sağ Bölüm (16 kitap) ---
+    ['Keder ve Sükûn', 'Kemal Sayar', 2016, 224, 'Hüzün, yavaşlamak, içsel dinginlik ve insan ruhunun şifası üzerine denemeler.', 'Sükûnet, kalbin kendi sesini yeniden duyabildiği limandır.', '#2f9387', '#132624'],
+    ['Yalnızlık', 'Kemal Sayar', 2018, 240, 'Modern çağın kalabalığı içinde yalnızlığın felsefi, psikolojik ve iyileştirici boyutları.', 'Yalnızlıkla barışan insan, başkalarıyla daha sahici bağlar kurar.', '#c9a68b', '#2b1e16'],
+    ['Totem ve Tabu', 'Sigmund Freud', 1913, 256, 'Psikanaliz perspektifinden ilkel toplumlar, kültürün kökenleri, yasaklar ve mitler üzerine inceleme.', 'Kültür, insanın en eski arzuları ile korkularının ortak dilidir.', '#dfd6a2', '#262114'],
+    ['Grup Psikolojisi ve Ego Analizi', 'Sigmund Freud', 1921, 144, 'Kitle psikolojisi, liderlik, özdeşleşme ve bireyin topluluk içindeki dönüşümü üzerine klasik çalışma.', 'Kalabalık içinde bireyin sesi çoğu kez görünmez bir akıntıya kapılır.', '#ddd5a5', '#262114'],
+    ['Dilin Afetleri', 'İmam Gazâlî', 1100, 176, 'İhyâ’dan seçilen, sözün sorumluluğu, ölçülülük ve sükûtun hikmeti üzerine klasik ahlak risalesi.', 'Söz ağızdan çıkmadan önce senin esirindir; çıktıktan sonra sen onun.', '#3d2c2e', '#ebd8be'],
+    ['Kalbin İlacı', 'İmam Gazâlî', 1102, 184, 'Ruhsal arınma, niyet berraklığı ve içsel denge üzerine İmam Gazâlî’den zamansız öğütler.', 'Kalp durulduğunda, hakikat onda berrak bir ayna gibi görünür.', '#8a2a38', '#f2e0d4'],
+    ['Ruh Üşümesi', 'Adalet Ağaoğlu', 1991, 184, 'Yalnızlık, yakınlık arzusu ve modern insanın ince kırılganlıklarını dokuyan zarif bir anlatı.', 'Bazen en sıcak odada bile insanın içi sessizce üşür.', '#6a748c', '#f0ecf5'],
+    ['Kekeme Çocuklar Korosu', 'Tarık Tufan', 2000, 176, 'İstanbul’un arka sokaklarından hüzünlü, samimi ve şiirsel kısa anlatılar.', 'Bazı cümleler yarım kalır ama kalpte tam karşılığını bulur.', '#c97222', '#fff1de'],
+    ['Son Devrin Din Mazlumları', 'Necip Fazıl Kısakürek', 1969, 320, 'Yakın dönem tarih ve düşünce dünyasına Necip Fazıl’ın sert ve özgün bakışıyla derlenen portreler.', 'Tarih, yalnızca kazananların değil, direnenlerin de hikâyesidir.', '#241d22', '#e8dfd2'],
+    ['Yaşamak', 'Yu Hua', 1993, 216, 'Fugui’nin 20. yüzyıl Çin’inin fırtınaları içinde her şeyini yitirse de hayata tutunuşunun sarsıcı destanı.', 'İnsan yaşamak için yaşar; başka hiçbir şey için değil.', '#ebe7df', '#8f1f24'],
+    ['Fahrenheit 451', 'Ray Bradbury', 1953, 208, 'Kitapların yasaklanıp yakıldığı bir dünyada itfaiyeci Guy Montag’ın kelimelerle uyanışı.', 'Bir kitabı yakmaktan daha kötü suçlar vardır; örneğin onları okumamak.', '#e2dccb', '#2b241c'],
+    ['Mavi Bir Yaşam', 'Maksim Gorki', 1924, 144, 'Gorki’nin düş, gerçek ve küçük bir kasabanın dingin atmosferi arasında ördüğü zarif novellası.', 'İnsanın hayalleri, gündelik hayatın griliğine açılan mavi bir penceredir.', '#8fa3b0', '#162029'],
+    ['Öğrenci Kız', 'Osamu Dazai', 1939, 112, 'Genç bir kızın bir sabah uyanışından geceye kadar uzanan dürüst, keskin ve hüzünlü iç monoloğu.', 'Büyümek, dünyanın göründüğünden daha karmaşık olduğunu sessizce fark etmektir.', '#4f3b35', '#f0e2d5'],
+    ['Körlük', 'José Saramago', 1995, 336, 'Aniden tüm şehri saran beyaz körlük salgını sırasında uygarlığın kırılganlığını gösteren sarsıcı roman.', 'Görebiliyorsan bak, bakabiliyorsan fark et.', '#d9bd2b', '#211c0a'],
+    ['Mrs. Dalloway', 'Virginia Woolf', 1925, 224, 'Clarissa Dalloway’in Londra’daki tek bir Haziran günü boyunca hafıza, zaman ve bilinç akışında yolculuğu.', 'Hayatın bütün güzelliği, bazen tek bir anın berraklığında saklıdır.', '#9fa5c2', '#1d2030'],
+    ['Mai ve Siyah', 'Halit Ziya Uşaklıgil', 1897, 352, 'Genç şair Ahmet Cemil’in mavi hayalleri ile siyah gerçekleri arasındaki unutulmaz Servet-i Fünun başyapıtı.', 'Hayaller mavi bir gökyüzü gibi yükselir; gerçekler ise siyah bir gece gibi çöker.', '#5a6066', '#ede8dc'],
+    ['Momo', 'Michael Ende', 1973, 304, 'Zaman hırsızı Duman Adamlar’a karşı dinleme ve dostluk gücüyle savaşan küçük Momo’nun büyülü masalı.', 'Zaman yaşamın kendisidir ve yaşamın yeri yürektir.', '#1a5296', '#f2f5fa'],
+
+    // --- Fotoğraf 2 Alt Raf: YKY Siyah Sırtlılar (18 kitap) ---
+    ['Masumiyet Müzesi', 'Orhan Pamuk', 2008, 592, '1970’lerin İstanbul’unda Kemal’in Füsun’a duyduğu saplantılı aşkı eşyalarla ölümsüzleştirme serüveni.', 'Hayatımın en mutlu anıymış, bilmiyordum.', '#19191c', '#e6d8bd'],
+    ['Afrikalı Leo', 'Amin Maalouf', 1986, 360, 'Gırnata’dan Fas’a, Kahire’den Roma’ya 16. yüzyıl Akdeniz’ini gezen Hasan el-Vezzan’ın görkemli yaşam öyküsü.', 'İnsan, doğduğu toprakla değil, yürüdüğü yollarla büyür.', '#161619', '#e6d8bd'],
+    ['Semerkant', 'Amin Maalouf', 1988, 320, 'Ömer Hayyam’ın Rubaiyat elyazmasının bin yıllık yolculuğu etrafında Doğu’nun şiir ve tarih destanı.', 'Bazı kitaplar yüzyıllar boyunca elden ele geçerek bir medeniyetin kalbini taşır.', '#1a1a1d', '#e6d8bd'],
+    ['Bütün Şiirleri', 'Orhan Veli Kanık', 1951, 224, 'Gündelik hayatı, İstanbul’u ve sade Türkçeyi şiirin başköşesine taşıyan Garip akımının ölümsüz sesi.', 'İstanbul’u dinliyorum, gözlerim kapalı...', '#17171a', '#e6d8bd'],
+    ['İçimizdeki Şeytan', 'Sabahattin Ali', 1940, 267, 'Ömer ile Macide’nin ilişkisi üzerinden aydın bunalımı ve sorumluluktan kaçışın sarsıcı analizi.', 'İstediğim zaman değil, kendimi bulduğum zaman güçlüyüm.', '#18181b', '#e6d8bd'],
+    ['Değirmen', 'Sabahattin Ali', 1935, 144, 'Sabahattin Ali’nin Anadolu insanını ve tutkulu aşkları duru bir dille anlattığı ilk öykü kitabı.', 'Sevgi, fedakârlıkla sınandığında gerçek ağırlığını kazanır.', '#17171a', '#e6d8bd'],
+    ['Kuyucaklı Yusuf', 'Sabahattin Ali', 1937, 222, 'Anadolu kasabasındaki yozlaşmaya karşı saf, gururlu ve bozulmamış bir ruhun trajik direnişi.', 'İnsanlar birbirini anlamak yerine yargılamayı seçtikçe yalnızlık büyür.', '#19191c', '#e6d8bd'],
+    ['Canım Aliye, Ruhum Filiz', 'Sabahattin Ali', 1997, 176, 'Sabahattin Ali’nin eşi Aliye’ye ve kızı Filiz’e yazdığı sevgi, özlem ve incelik dolu mektuplar.', 'Seni düşündüğüm her akşam, dünyanın bütün yorgunluğu hafifliyor.', '#161619', '#e6d8bd'],
+    ['Çakıcı’nın İlk Kurşunu', 'Sabahattin Ali', 2002, 136, 'Sabahattin Ali’nin terekesinden derlenen öyküler, oyun taslakları ve Anadolu efsaneleri.', 'Bir yazarın defterinde kalan her satır, yaşadığı çağın nabzını taşır.', '#18181b', '#e6d8bd'],
+    ['Çavdar Tarlasında Çocuklar', 'J.D. Salinger', 1951, 216, 'Holden Caulfield’ın New York sokaklarında sahteliğe karşı duyduğu gençlik isyanı ve kırılganlığı.', 'Bazı kitaplar bittiğinde yazarıyla sabaha kadar sohbet etmek istersin.', '#17171a', '#e6d8bd'],
+    ['Otuzların Kadını', 'Tomris Uyar', 1992, 128, 'Modern Türk öykücülüğünün usta kaleminden zaman, kadınlık ve şehir hayatı üzerine incelikli öyküler.', 'İncelik, gündelik hayatın en sessiz ayrıntılarında gizlidir.', '#1a1a1d', '#e6d8bd'],
+    ['Pencereler', 'J.-B. Pontalis', 2000, 120, 'Fransız psikanalist ve yazar Pontalis’ten dil, bellek, rüyalar ve bakış açıları üzerine zarif denemeler.', 'Her yeni bakış açısı, kapalı sandığımız bir duvarda açılan bir penceredir.', '#17171a', '#e6d8bd'],
+    ['Aylak Adam', 'Yusuf Atılgan', 1959, 192, 'Sıradan burjuva düzenini reddeden Bay C.’nin İstanbul sokaklarında aradığı gerçek bağ ve anlam.', 'Çağımızda geçmiş yüzyılların bilmediği, kısa ömürlü bir yaratık yaşıyor: Sinemadan çıkmış insan.', '#18181b', '#e6d8bd'],
+    ['Rüya ve Kader', 'Marguerite Yourcenar', 1938, 168, 'Yourcenar’ın rüya günceleri ve bilinçaltı imgeleri üzerinden kader ve hafıza üzerine edebi tefekkür.', 'Rüyalar, zihnin gece boyunca kendi kendine anlattığı gizli masallardır.', '#19191c', '#e6d8bd'],
+    ['Kürk Mantolu Madonna', 'Sabahattin Ali', 1943, 160, 'Raif Efendi’nin Berlin’de bir resim sergisinde başlayıp tüm hayatını değiştiren sessiz, derin aşk hikâyesi.', 'Dünyanın en basit, en zavallı, hatta en ahmak adamı bile, insanı hayretten hayrete düşürecek ne müthiş ve karışık bir ruha maliktir!', '#17171a', '#e6d8bd'],
+    ['Yalnız Kadınlar Arasında', 'Cesare Pavese', 1949, 144, 'Savaş sonrası Torino’sunda Clelia’nın gözünden yalnızlık, sınıf farkları ve modern melankoli.', 'İnsan bazen en kalabalık sofrada kendi yalnızlığını daha net duyar.', '#1c324a', '#eae4d5'],
+    ['Mahcubiyet ve Haysiyet', 'Dag Solstad', 1994, 152, 'Lise edebiyat öğretmeni Elias Rukla’nın sıradan bir günde modern kültüre ve kendine karşı uyanışı.', 'Haysiyet, dünyanın gürültüsü içinde kendi hakikatine sadık kalmaktır.', '#191a1d', '#e6d8bd'],
+    ['Yalnız Seni Arıyorum', 'Orhan Veli Kanık', 2014, 168, 'Orhan Veli’nin Nahit Hanım’a yazdığı zarif, içten ve tutku dolu aşk mektupları.', 'Mektuplar, mesafeleri aşmak için kalbin bulduğu en güzel yoldur.', '#17171a', '#e6d8bd'],
+
+    // --- Fotoğraf 2 Alt Raf: YKY Şiir, Metis, İletişim, Say, Remzi, Kolektif (24 kitap) ---
+    ['Henüz Vakit Varken Gülüm', 'Nâzım Hikmet', 2008, 224, 'Nâzım Hikmet’in umut, sevda ve yaşam sevincini taşıyan en sevilen seçme şiirleri.', 'Yaşamak şakaya gelmez, büyük bir ciddiyetle yaşayacaksın.', '#8e2b3a', '#f7e6d4'],
+    ['Sevda Sözleri', 'Cemal Süreya', 1990, 320, 'İkinci Yeni’nin zarif, tutkulu, nüktedan ve ince imgelerle dolu aşk şiirleri toplamı.', 'Hayat kısa, kuşlar uçuyor.', '#b87c24', '#fff3db'],
+    ['Dokuza Kadar On', 'Özdemir Asaf', 1978, 128, 'Özdemir Asaf’ın keskin, yalın ve çarpıcı dizeleriyle insan ilişkilerine ayna tutan şiirleri.', 'Bütün renkler aynı hızla kirleniyordu, birinciliği beyaza verdiler.', '#cf7c8e', '#26141a'],
+    ['Göğe Bakma Durağı', 'Turgut Uyar', 2008, 144, 'Turgut Uyar’ın en sevilen dizelerini bir araya getiren ikonik seçme şiirler kitabı.', 'İkimiz birden sevinebiliriz, göğe bakalım.', '#2a8f74', '#f2faf7'],
+    ['Gece', 'Bilge Karasu', 1985, 248, 'Karanlığın, korkunun ve dilin sınırlarında dolaşan, Pegasus ödüllü benzersiz modern başyapıt.', 'Karanlık yoğunlaştıkça, kelimeler birer fener gibi parlar.', '#17181b', '#e5dfd2'],
+    ['İnsan Olmak', 'Engin Geçtan', 1983, 208, 'Yalnızlık, kaygı, öfke ve sağlıklı ilişkiler üzerine Türkiye’nin en sevilen psikoloji klasiklerinden.', 'Kendini kabul etmek, başkalarıyla gerçek bağ kurmanın ilk kapısıdır.', '#3b6a9c', '#f0f4fa'],
+    ['Lavinia', 'Ursula K. Le Guin', 2008, 304, 'Vergilius’un Aeneis destanında sessiz bırakılan Lavinia’ya kendi sesini ve ruhunu veren büyüleyici roman.', 'Tarihin susturduğu sesler, edebiyatla yeniden nefes alır.', '#9c95a6', '#211d26'],
+    ['Mutsuz Olmak', 'Wilhelm Schmid', 2012, 96, 'Sürekli mutlu olma dayatmasına karşı kederin, duraksamanın ve derinliğin değerini savunan cesaretlendirici deneme.', 'Bazen mutsuzluğa izin vermek, ruhun yeniden nefes almasını sağlar.', '#e8e6e0', '#23201c'],
+    ['Kapitalizm ve Modern Sosyal Teori', 'Anthony Giddens', 1971, 368, 'Marx, Durkheim ve Max Weber’in modern toplum çözümlemelerini karşılaştırmalı inceleyen temel sosyoloji kitabı.', 'Modern toplumu anlamak, onu kuran büyük kuramları birlikte okumayı gerektirir.', '#5c8d2a', '#f7f9ef'],
+    ['Bu Ülke', 'Cemil Meriç', 1974, 336, 'Doğu-Batı düşüncesi, aydın sorumluluğu ve kitap aşkı üzerine Türk düşünce hayatının anıt eseri.', 'Kitap, istikbale yollanan mektuptur.', '#473324', '#ecdcb9'],
+    ['Akıl Sağlığı Üzerine', 'Adam Phillips', 2005, 168, 'Ünlü İngiliz psikanalistten delilik, normallik ve sağlıklı bir zihnin doğası üzerine zihin açıcı denemeler.', 'Ruh sağlığı, kusursuzluk değil, kendi çelişkilerimizle yaşayabilme sanatıdır.', '#a882ab', '#1f1521'],
+    ['Görünmez Kentler', 'Italo Calvino', 1972, 184, 'Marco Polo’nun Kubilay Han’a anlattığı elli beş düşsel şehir üzerinden hafıza ve hayal gücü.', 'Her şehir, ona bakanın gözünde yeniden kurulur.', '#d6b422', '#211c08'],
+    ['Düşsel Varlıklar Kitabı', 'Jorge Luis Borges', 1957, 240, 'Dünya mitolojileri ve edebiyatından yüzlerce fantastik yaratığın Borges’in büyülü kalemiyle ansiklopedisi.', 'Hayal gücü, insanlığın gerçeklikle yarışan en eski kütüphanesidir.', '#33211a', '#efd8b1'],
+    ['Siyaset Sanatı', 'Marcus Tullius Cicero', -50, 128, 'Roma’nın büyük hatibi Cicero’dan kamu görevi, hitabet, erdem ve yönetim sanatı üzerine özlü ilkeler.', 'Gerçek siyaset, toplumun ortak iyiliğini kişisel çıkarın üstünde tutmaktır.', '#eae8e2', '#23201c'],
+    ['Sanat 101', 'Eric Grzymkowski', 2013, 288, 'Leonardo da Vinci’den Warhol’a sanat akımlarını, teknikleri ve başyapıtları keyifle özetleyen görsel rehber.', 'Sanatı tanımak, dünyaya daha dikkatli ve zengin gözlerle bakmaktır.', '#e8e6e0', '#b8252d'],
+    ['Yaşamın Anlam ve Amacı', 'Alfred Adler', 1931, 272, 'Bireysel psikolojinin kurucusundan aidiyet, cesaret, çocukluk izleri ve anlamlı bir yaşam rehberi.', 'İnsan, başkalarının hayatına dokunduğu ölçüde kendi anlamını bulur.', '#c7ac7e', '#261d12'],
+    ['İnsan İnsana', 'Doğan Cüceloğlu', 1991, 288, 'Sağlıklı iletişim, empati, dinleme sanatı ve samimi insan ilişkileri üzerine başucu klasiği.', 'İletişim, karşımızdakine "sen değerlisin" demenin en gerçek yoludur.', '#172859', '#f0e7d5'],
+    ['Gerçek Özgürlük', 'Doğan Cüceloğlu', 2014, 272, 'İçsel farkındalık, sorumluluk alma ve kendi değerleriyle uyumlu yaşama üzerine ilham verici sohbetler.', 'Gerçek özgürlük, insanın kendi seçiminin sorumluluğunu bilinçle üstlenmesidir.', '#287d73', '#eef7f5'],
+    ['Duygular Sözlüğü', 'Tiffany Watt Smith', 2015, 320, 'Dünyanın farklı kültürlerinden yüz elli altı incelikli duygunun kökeni ve hikâyesi.', 'Bir duyguya doğru ismi verdiğimizde, onu anlamaya da başlarız.', '#d9b7a3', '#2b1c15'],
+    ['Günlük Ritüeller', 'Mason Currey', 2013, 296, 'Yazarlar, ressamlar, besteciler ve bilim insanlarının üretkenlik alışkanlıkları ve günlük çalışma rutinleri.', 'İlham, çoğu zaman düzenli çalışanların kapısını çalar.', '#e3dad2', '#261e19'],
+    ['İyi Hissetmek', 'Dr. David Burns', 1980, 448, 'Bilişsel davranışçı terapi ilkeleriyle olumsuz düşünce kalıplarını dönüştürmenin dünyaca ünlü pratik rehberi.', 'Düşüncelerinizi değiştirdiğinizde, duygularınızın rengi de değişir.', '#5cb2cf', '#16242b'],
+    ['Normal İnsanlar', 'Sally Rooney', 2018, 272, 'Connell ile Marianne’in İrlanda’dan Dublin’e uzanan kırılgan, derin ve dönüştürücü yakınlık hikâyesi.', 'Bazı insanlar hayatımızdan geçer ama içimizdeki haritayı sonsuza dek değiştirir.', '#3b8c47', '#f0f7ef'],
+    ['Tutunamayanlar', 'Oğuz Atay', 1972, 724, 'Turgut Özben’in, intihar eden arkadaşı Selim Işık’ın izini sürerken modern hayata ve kendine tutunamayışının ironik destanı.', 'Kötü bir resim asacağınız yerde, hiç resim asmayın; kötü bir kitap okuyacağınız yerde hiç okumayın.', '#242236', '#e6dff2'],
+    ['Ben, Öteki ve Ötesi', 'İbrahim Kalın', 2016, 480, 'İslam-Batı ilişkileri, kimlik, medeniyetler tarihi ve öteki algısı üzerine kapsamlı felsefi-tarihsel inceleme.', 'Kendini tanıyan, ötekini de korkmadan ve önyargısız anlayabilir.', '#e8e6df', '#211f1b']
+  ],
+
   turk: [
     ['Kürk Mantolu Madonna', 'Sabahattin Ali', 1943, 160, 'Raif Efendi’nin Berlin’de bir resim sergisinde başlayıp tüm hayatını değiştiren sessiz, derin aşk hikâyesi.', 'Dünyanın en basit, en zavallı, hatta en ahmak adamı bile, insanı hayretten hayrete düşürecek ne müthiş ve karışık bir ruha maliktir!'],
     ['Tutunamayanlar', 'Oğuz Atay', 1972, 724, 'Turgut Özben’in, intihar eden arkadaşı Selim Işık’ın izini sürerken modern hayata ve kendine tutunamayışının ironik destanı.', 'Kötü bir resim asacağınız yerde, hiç resim asmayın; kötü bir kitap okuyacağınız yerde hiç okumayın.'],
@@ -883,7 +1025,15 @@ function seededRandom(seed) {
 }
 
 function normalizeBookKey(title, author) {
-  return `${title.trim().toLocaleLowerCase('tr')}|${author.trim().toLocaleLowerCase('tr')}`;
+  let t = title.trim().toLocaleLowerCase('tr')
+    .replace(/['’`]/g, '')
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s+/g, ' ');
+  // Alias famous Turkish translation variants so they never appear twice!
+  if (t === 'bayan dalloway') t = 'mrs. dalloway';
+  if (t === 'el-medinetül-fâzıla') t = 'ideal devlet';
+  const a = author.trim().toLocaleLowerCase('tr').replace(/['’`]/g, '');
+  return `${t}|${a}`;
 }
 
 export function buildLibraryCatalog() {
@@ -897,16 +1047,19 @@ export function buildLibraryCatalog() {
     const quotes = GENRE_FALLBACK_QUOTES[genreKey] || GENRE_FALLBACK_QUOTES.klasik;
 
     for (const entry of entries) {
-      const [title, author, year, pages, customSummary, customQuote] = entry;
+      const [title, author, year, pages, customSummary, customQuote, customColor, customAccent] = entry;
       const uniqueKey = normalizeBookKey(title, author);
       if (seenKeys.has(uniqueKey)) continue; // Hard guarantee: ZERO duplicate books!
       seenKeys.add(uniqueKey);
 
       const palette = BOOK_PALETTE[Math.floor(rand() * BOOK_PALETTE.length)];
       // Luxury hardcover proportions (in meters) with rich natural variety
-      const height = 0.255 + rand() * 0.09; // 25.5cm - 34.5cm
-      const thickness = Math.min(0.082, Math.max(0.044, 0.042 + (pages / 1100) * 0.032 + rand() * 0.012));
-      const depth = 0.18 + rand() * 0.045; // 18cm - 22.5cm
+      const isFama = genreKey === 'fama';
+      const height = isFama ? (0.25 + rand() * 0.085) : (0.255 + rand() * 0.09);
+      const thickness = isFama
+        ? Math.min(0.064, Math.max(0.032, 0.030 + (pages / 1200) * 0.028 + rand() * 0.008))
+        : Math.min(0.082, Math.max(0.044, 0.042 + (pages / 1100) * 0.032 + rand() * 0.012));
+      const depth = 0.18 + rand() * 0.045;
 
       const summary = customSummary || GENRE_FALLBACK_SUMMARIES[genreKey](title, author);
       const quote = customQuote || quotes[idx % quotes.length];
@@ -919,9 +1072,9 @@ export function buildLibraryCatalog() {
         pages,
         genre: genreKey,
         genreLabel: section.label,
-        color: palette.color,
-        accent: palette.accent,
-        style: palette.style,
+        color: customColor || palette.color,
+        accent: customAccent || palette.accent,
+        style: customColor ? 'modern' : palette.style,
         summary,
         quote,
         height,

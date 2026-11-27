@@ -163,8 +163,8 @@ export class LibrarySceneController {
 
     // Dedicated warm gallery lighting aimed directly at the 2026 Goal Showcase shelves (below plaque to prevent glare!)
     this.goalLight = new THREE.SpotLight(0xffd796, 3.1, 11, Math.PI / 2.4, 0.72, 1.15);
-    this.goalLight.position.set(0, 3.35, -3.1);
-    this.goalLight.target.position.set(0, 1.75, -5.95);
+    this.goalLight.position.set(0, 3.35, -4.5);
+    this.goalLight.target.position.set(0, 1.75, -7.35);
     this.scene.add(this.goalLight, this.goalLight.target);
 
     // Banker's lamp warm pool on reading table
@@ -172,13 +172,15 @@ export class LibrarySceneController {
     this.bankerLight.position.set(-0.75, 1.24, 0.85);
     this.scene.add(this.bankerLight);
 
-    // Wing warm fill lights so every bookshelf spine is warmly illuminated & legible
+    // Wing warm fill lights so FAMA shelf and every bookshelf spine are warmly illuminated & legible
     const wingCoords = [
-      [-4.6, 2.6, -2.0],
-      [-4.6, 2.6, 2.0],
-      [4.6, 2.6, -2.0],
-      [4.6, 2.6, 2.0],
-      [0, 2.2, -3.9]
+      [-4.6, 2.5, -4.05], // Dedicated warm fill for FAMA showcase
+      [-4.6, 2.5, 0.05],
+      [-4.6, 2.5, 4.10],
+      [4.6, 2.5, -4.05],
+      [4.6, 2.5, 0.05],
+      [4.6, 2.5, 4.10],
+      [0, 2.2, -5.2]
     ];
     this.wingLights = wingCoords.map(([x, y, z]) => {
       const l = new THREE.PointLight(0xffcf8b, 2.15, 8.8, 1.4);

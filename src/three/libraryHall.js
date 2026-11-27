@@ -13,45 +13,50 @@ import { LIBRARY_CATALOG, SECTIONS } from '../data/booksCatalog.js';
 export const HALL_BOUNDS = {
   minX: -5.4,
   maxX: 5.4,
-  minZ: -4.6,
-  maxZ: 4.9
+  minZ: -5.9,
+  maxZ: 6.2
 };
 
 export const CAMERA_PRESETS = {
   overview: {
     label: 'Genel Bakış',
-    pos: new THREE.Vector3(0, 2.25, 4.45),
-    target: new THREE.Vector3(0, 1.85, -3.5)
+    pos: new THREE.Vector3(0, 2.35, 5.55),
+    target: new THREE.Vector3(0, 1.85, -4.5)
   },
   goal: {
     label: 'Hedef Rafım',
-    pos: new THREE.Vector3(0, 1.92, -2.55),
-    target: new THREE.Vector3(0, 1.85, -5.9)
+    pos: new THREE.Vector3(0, 1.92, -3.95),
+    target: new THREE.Vector3(0, 1.85, -7.3)
+  },
+  fama: {
+    label: 'FAMA',
+    pos: new THREE.Vector3(-3.05, 1.95, -4.05),
+    target: new THREE.Vector3(-6.75, 1.92, -4.05)
   },
   turk: {
     label: 'Türk Edebiyatı',
-    pos: new THREE.Vector3(-3.35, 1.88, -1.9),
-    target: new THREE.Vector3(-6.6, 1.82, -1.9)
+    pos: new THREE.Vector3(-3.35, 1.88, 0.05),
+    target: new THREE.Vector3(-6.6, 1.82, 0.05)
   },
   klasik: {
     label: 'Dünya Klasikleri',
-    pos: new THREE.Vector3(-3.35, 1.88, 1.95),
-    target: new THREE.Vector3(-6.6, 1.82, 1.95)
+    pos: new THREE.Vector3(-3.35, 1.88, 4.10),
+    target: new THREE.Vector3(-6.6, 1.82, 4.10)
   },
   bilimkurgu: {
     label: 'Bilim Kurgu',
-    pos: new THREE.Vector3(3.35, 1.88, -1.9),
-    target: new THREE.Vector3(6.6, 1.82, -1.9)
+    pos: new THREE.Vector3(3.35, 1.88, -4.05),
+    target: new THREE.Vector3(6.6, 1.82, -4.05)
   },
   felsefe: {
     label: 'Felsefe & Tarih',
-    pos: new THREE.Vector3(3.35, 1.88, 1.95),
-    target: new THREE.Vector3(6.6, 1.82, 1.95)
+    pos: new THREE.Vector3(3.35, 1.88, 0.05),
+    target: new THREE.Vector3(6.6, 1.82, 0.05)
   },
   table: {
     label: 'Okuma Masası',
-    pos: new THREE.Vector3(2.2, 1.65, 2.65),
-    target: new THREE.Vector3(-0.35, 0.95, 0.95)
+    pos: new THREE.Vector3(2.2, 1.65, 2.85),
+    target: new THREE.Vector3(-0.35, 0.95, 1.05)
   }
 };
 
@@ -226,7 +231,7 @@ export function buildLibraryHall(scene) {
   };
 
   const ROOM_W = 14.4;
-  const ROOM_D = 12.8;
+  const ROOM_D = 15.6;
   const ROOM_H = 5.6;
 
   // -------------------------------------------------------------------------
@@ -564,14 +569,14 @@ export function buildLibraryHall(scene) {
           const quota = Math.ceil(remainingBooks / remainingBays);
           const baySlice = [];
           let sliceWidth = 0;
-          const gap = 0.006;
-          // Reserve room for decorative curio on alternating bays
-          const addCurio = (sIdx + bIdx) % 3 === 1;
-          const maxBooksW = bayInnerW - (addCurio ? 0.24 : 0.08);
+          const gap = 0.005;
+          // Reserve room for decorative curio on alternating bays ONLY when enough spare width exists
+          const addCurio = (sIdx + bIdx) % 3 === 1 && quota <= 11;
+          const maxBooksW = bayInnerW - (addCurio ? 0.22 : 0.06);
 
           while (baySlice.length < quota && cursor < uniquePool.length) {
             const candidate = uniquePool[cursor];
-            const t = candidate.thickness || 0.055;
+            const t = candidate.thickness || 0.052;
             if (sliceWidth + t + gap > maxBooksW) break;
             baySlice.push(candidate);
             placedLibraryBookIds.add(candidate.id);
@@ -660,7 +665,7 @@ export function buildLibraryHall(scene) {
   ];
 
   // -------------------------------------------------------------------------
-  // 5. SURROUNDING GRAND LIBRARY BOOKCASES — 8 DISTINCT WINGS, 100% UNIQUE BOOKS!
+  // 5. SURROUNDING GRAND LIBRARY BOOKCASES — 10 DISTINCT WINGS (INCLUDING FAMA!), 100% UNIQUE BOOKS!
   // -------------------------------------------------------------------------
   // North-Left Wing: Modern Edebiyat & Psikoloji
   buildBookcase({
@@ -686,26 +691,39 @@ export function buildLibraryHall(scene) {
     booksForCase: byGenre.siir
   });
 
-  // West Wall Bay 1: Türk Edebiyatı
+  // West Wall Bay 1 (Prime Front Showcase): FAMA — User's Real Bookshelf Collection (6 shelves, 12 bays, ALL 102+ books!)
+  buildBookcase({
+    width: 4.1,
+    height: 4.35,
+    depth: 0.48,
+    shelfYs: [0.76, 1.24, 1.72, 2.20, 2.68, 3.16],
+    plaqueTitle: 'FAMA',
+    plaqueSubtitle: SECTIONS.fama.subtitle,
+    position: [-ROOM_W / 2 + 0.42, 0, -4.05],
+    rotationY: Math.PI / 2,
+    booksForCase: byGenre.fama
+  });
+
+  // West Wall Bay 2: Türk Edebiyatı
   buildBookcase({
     width: 3.7,
     height: 4.25,
     depth: 0.46,
     plaqueTitle: 'TÜRK EDEBİYATI',
     plaqueSubtitle: SECTIONS.turk.subtitle,
-    position: [-ROOM_W / 2 + 0.42, 0, -1.95],
+    position: [-ROOM_W / 2 + 0.42, 0, 0.05],
     rotationY: Math.PI / 2,
     booksForCase: byGenre.turk
   });
 
-  // West Wall Bay 2: Dünya Klasikleri
+  // West Wall Bay 3: Dünya Klasikleri
   buildBookcase({
     width: 3.7,
     height: 4.25,
     depth: 0.46,
     plaqueTitle: 'DÜNYA KLASİKLERİ',
     plaqueSubtitle: SECTIONS.klasik.subtitle,
-    position: [-ROOM_W / 2 + 0.42, 0, 1.95],
+    position: [-ROOM_W / 2 + 0.42, 0, 4.10],
     rotationY: Math.PI / 2,
     booksForCase: byGenre.klasik
   });
@@ -717,7 +735,7 @@ export function buildLibraryHall(scene) {
     depth: 0.46,
     plaqueTitle: 'BİLİM KURGU & FANTASTİK',
     plaqueSubtitle: SECTIONS.bilimkurgu.subtitle,
-    position: [ROOM_W / 2 - 0.42, 0, -1.95],
+    position: [ROOM_W / 2 - 0.42, 0, -4.05],
     rotationY: -Math.PI / 2,
     booksForCase: byGenre.bilimkurgu
   });
@@ -729,33 +747,45 @@ export function buildLibraryHall(scene) {
     depth: 0.46,
     plaqueTitle: 'FELSEFE, TARİH & BİLİM',
     plaqueSubtitle: SECTIONS.felsefe.subtitle,
-    position: [ROOM_W / 2 - 0.42, 0, 1.95],
+    position: [ROOM_W / 2 - 0.42, 0, 0.05],
     rotationY: -Math.PI / 2,
     booksForCase: byGenre.felsefe
   });
 
-  // South-Left Wing: Polisiye, Gizem & Gerilim
+  // East Wall Bay 3: Polisiye, Gizem & Gerilim
   buildBookcase({
-    width: 3.4,
+    width: 3.7,
     height: 4.25,
     depth: 0.46,
     plaqueTitle: 'POLİSİYE & GİZEM',
     plaqueSubtitle: SECTIONS.polisiye.subtitle,
-    position: [-4.55, 0, ROOM_D / 2 - 0.42],
-    rotationY: Math.PI,
+    position: [ROOM_W / 2 - 0.42, 0, 4.10],
+    rotationY: -Math.PI / 2,
     booksForCase: byGenre.polisiye
   });
 
-  // South-Right Wing: Biyografi, Gezi & Gelişim
+  // South-Left Wing: Biyografi, Gezi & Gelişim
   buildBookcase({
     width: 3.4,
     height: 4.25,
     depth: 0.46,
     plaqueTitle: 'BİYOGRAFİ & GEZİ',
     plaqueSubtitle: SECTIONS.biyografi.subtitle,
-    position: [4.55, 0, ROOM_D / 2 - 0.42],
+    position: [-4.55, 0, ROOM_D / 2 - 0.42],
     rotationY: Math.PI,
     booksForCase: byGenre.biyografi
+  });
+
+  // South-Right Wing: Seçkin Eserler (any remaining unplaced unique books across catalog!)
+  buildBookcase({
+    width: 3.4,
+    height: 4.25,
+    depth: 0.46,
+    plaqueTitle: 'KEŞİF RAFLARI',
+    plaqueSubtitle: 'Seçkin Edebiyat & Düşünce',
+    position: [4.55, 0, ROOM_D / 2 - 0.42],
+    rotationY: Math.PI,
+    booksForCase: LIBRARY_CATALOG.filter((b) => b.genre !== 'fama' && !placedLibraryBookIds.has(b.id))
   });
 
   // Top decorative cornice shelf (y = 3.36) on Goal Case — uses its dedicated 26 unique books + any remaining unplaced unique books!
@@ -937,10 +967,10 @@ export function buildLibraryHall(scene) {
   // 6. BRASS RAILS & ROLLING WOODEN LIBRARY LADDERS (West & East Wings)
   // -------------------------------------------------------------------------
   function addRollingLadder(wallX, sideSign, startZ) {
-    // Horizontal brass rail mounted along bookcases
-    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 7.6, 12), mats.brass);
+    // Horizontal brass rail mounted along bookcases (spanning expanded 3-bay gallery)
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 11.8, 12), mats.brass);
     rail.rotation.x = Math.PI / 2;
-    rail.position.set(wallX - sideSign * 0.3, 3.55, 0);
+    rail.position.set(wallX - sideSign * 0.3, 3.65, 0);
     root.add(rail);
 
     // Ladder group
