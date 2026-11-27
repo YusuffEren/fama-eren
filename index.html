@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kütüphanem 3D — Kişisel Okuma Salonu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="library-canvas"></canvas>
+
+    <!-- Floating Hover Tooltip -->
+    <div id="book-tooltip" class="book-tooltip hidden" aria-hidden="true">
+      <div id="tooltip-badge" class="tooltip-badge"></div>
+      <div id="tooltip-title" class="tooltip-title"></div>
+      <div id="tooltip-author" class="tooltip-author"></div>
+    </div>
+
+    <!-- Main HUD (visible after entrance) -->
+    <div id="hud" class="hud hidden">
+      <!-- Top Left: Owner & 2026 Goal Progress -->
+      <div class="hud-top-left glass-panel">
+        <div class="brand-row">
+          <div>
+            <div class="brand-eyebrow">KİŞİSEL 3D KÜTÜPHANE</div>
+            <h1 id="hud-owner-name" class="brand-title">Benim Kütüphanem</h1>
+          </div>
+          <button id="btn-edit-goal" class="icon-chip" title="Yıllık Hedefi Düzenle">
+            <span>Hedefi Düzenle</span>
+          </button>
+        </div>
+
+        <div id="goal-card-trigger" class="goal-progress-block" title="Hedef Rafına Git">
+          <div class="goal-progress-header">
+            <span class="goal-label">2026 Okuma Hedefi</span>
+            <span id="hud-goal-ratio" class="goal-ratio">0 / 24</span>
+          </div>
+          <div class="progress-track">
+            <div id="hud-goal-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="goal-substats">
+            <span id="hud-goal-read">0 okundu</span>
+            <span>•</span>
+            <span id="hud-goal-empty">24 boş yer ayrıldı</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Right: Search, Lighting Mood & Ambience Sound -->
+      <div class="hud-top-right">
+        <button id="btn-open-search" class="glass-btn" title="Kitap veya Yazar Ara (/)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Kitap Ara</span>
+          <kbd>/</kbd>
+        </button>
+
+        <div class="mood-switcher glass-panel" role="group" aria-label="Atmosfer Işığı">
+          <button class="mood-btn active" data-mood="candlelight" title="Gece Mum Işığı">Mum Işığı</button>
+          <button class="mood-btn" data-mood="morning" title="Sabah Güneşi">Sabah</button>
+          <button class="mood-btn" data-mood="rain" title="Yağmurlu Gece">Yağmur</button>
+        </div>
+
+        <button id="btn-sound" class="glass-btn icon-only" title="Kütüphane Ambiyans Sesi Aç/Kapat">
+          <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+          <svg id="icon-sound-on" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom Center: Wing Navigation Dock + Controls Hint -->
+      <div class="hud-bottom">
+        <div class="controls-hint">
+          <span><b>WASD / Oklar</b> Gezin</span>
+          <span>•</span>
+          <span><b>Sürükle</b> Etrafa Bak</span>
+          <span>•</span>
+          <span><b>Tekerlek</b> Yaklaş</span>
+          <span>•</span>
+          <span><b>Kitaba Tıkla</b> İncele</span>
+        </div>
+
+        <nav class="wing-dock glass-panel" aria-label="Kütüphane Bölümleri">
+          <button class="dock-btn highlight active" data-preset="goal">★ Hedef Rafım</button>
+          <button class="dock-btn" data-preset="turk">Türk Edebiyatı</button>
+          <button class="dock-btn" data-preset="klasik">Dünya Klasikleri</button>
+          <button class="dock-btn" data-preset="bilimkurgu">Bilim Kurgu</button>
+          <button class="dock-btn" data-preset="felsefe">Felsefe & Tarih</button>
+          <button class="dock-btn" data-preset="table">Okuma Masası</button>
+          <button class="dock-btn" data-preset="overview">Genel Bakış</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Entrance / Yearly Reading Goal Modal -->
+    <div id="welcome-modal" class="modal-backdrop">
+      <div class="welcome-card glass-panel">
+        <div class="welcome-crest">✦</div>
+        <div class="welcome-eyebrow">KİŞİSEL OKUMA SALONUNUZ</div>
+        <h2 class="welcome-title">3D Kütüphanene Hoş Geldin</h2>
+        <p class="welcome-desc">
+          Bu yıl kaç kitap okumayı hedefliyorsun? Senin için baş köşedeki özel ahşap rafta tam o sayı kadar ışıklı yer ayıralım; diğer tüm raflar keşfetmen için kitaplarla dolu.
+        </p>
+
+        <form id="goal-setup-form" class="goal-form">
+          <div class="form-group">
+            <label for="input-goal-count">2026 Yılı Kitap Hedefin</label>
+            <div class="preset-chips">
+              <button type="button" class="chip" data-goal="12">12 Kitap</button>
+              <button type="button" class="chip active" data-goal="24">24 Kitap</button>
+              <button type="button" class="chip" data-goal="36">36 Kitap</button>
+              <button type="button" class="chip" data-goal="52">52 Kitap</button>
+              <button type="button" class="chip" data-goal="100">100 Kitap</button>
+            </div>
+            <div class="number-input-row">
+              <button type="button" id="btn-goal-dec" class="stepper-btn">−</button>
+              <input id="input-goal-count" type="number" min="1" max="120" value="24" required />
+              <button type="button" id="btn-goal-inc" class="stepper-btn">+</button>
+            </div>
+            <small class="form-hint">1 ile 120 arasında dilediğin sayıyı girebilirsin; daha sonra istediğin an değiştirebilirsin.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="input-owner-name">Kütüphanenin Adı <span class="optional">(isteğe bağlı)</span></label>
+            <input id="input-owner-name" type="text" maxlength="40" placeholder="Örn: Yusuf'un Kütüphanesi" />
+          </div>
+
+          <button type="submit" class="primary-gold-btn">
+            Rafları Hazırla ve Kütüphaneye Gir
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Book Inspector Drawer (Slides in when touching/clicking any book) -->
+    <aside id="book-inspector" class="inspector-drawer glass-panel hidden">
+      <button id="btn-close-inspector" class="drawer-close" title="Kapat (Esc)">✕</button>
+
+      <div class="inspector-cover-row">
+        <div id="insp-cover-swatch" class="mini-book-cover">
+          <div id="insp-cover-title" class="mini-cover-title"></div>
+          <div id="insp-cover-author" class="mini-cover-author"></div>
+        </div>
+        <div class="inspector-head-info">
+          <span id="insp-genre" class="genre-pill"></span>
+          <h3 id="insp-title" class="insp-title"></h3>
+          <div id="insp-author" class="insp-author"></div>
+          <div id="insp-meta" class="insp-meta"></div>
+        </div>
+      </div>
+
+      <p id="insp-summary" class="insp-summary"></p>
+      <blockquote id="insp-quote" class="insp-quote"></blockquote>
+
+      <!-- Action block for regular ambient library books -->
+      <div id="insp-library-actions" class="insp-actions">
+        <button id="btn-add-to-goal" class="primary-gold-btn full-w">
+          ★ 2026 Hedef Rafıma Ekle
+        </button>
+      </div>
+
+      <!-- Action block for user's Goal Shelf books -->
+      <div id="insp-goal-actions" class="insp-goal-panel hidden">
+        <div class="goal-slot-header">
+          <span id="insp-slot-badge" class="slot-badge">SLOT #01</span>
+          <div class="status-pills" id="insp-status-pills">
+            <button type="button" class="status-pill" data-status="planned">Okunacak</button>
+            <button type="button" class="status-pill" data-status="reading">Okunuyor</button>
+            <button type="button" class="status-pill" data-status="read">Okundu ✓</button>
+          </div>
+        </div>
+
+        <div class="rating-row">
+          <span>Puanım:</span>
+          <div id="insp-stars" class="stars-group">
+            <button type="button" data-star="1">★</button>
+            <button type="button" data-star="2">★</button>
+            <button type="button" data-star="3">★</button>
+            <button type="button" data-star="4">★</button>
+            <button type="button" data-star="5">★</button>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <label for="insp-note">Kişisel Notum</label>
+          <textarea id="insp-note" rows="3" placeholder="Bu kitap hakkında düşüncelerini, sevdiğin cümleleri yaz..."></textarea>
+        </div>
+
+        <div class="goal-footer-btns">
+          <button id="btn-save-goal-note" class="secondary-gold-btn">Notu Kaydet</button>
+          <button id="btn-remove-goal-book" class="danger-ghost-btn">Raftan Kaldır</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Place Book Into Reserved Goal Slot Modal -->
+    <div id="slot-modal" class="modal-backdrop hidden">
+      <div class="slot-modal-card glass-panel">
+        <button id="btn-close-slot-modal" class="drawer-close">✕</button>
+        <div class="welcome-eyebrow" id="slot-modal-eyebrow">HEDEF RAFI • SLOT #01</div>
+        <h3 class="slot-modal-title">Bu Ayrılmış Yere Kitap Yerleştir</h3>
+
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="custom">Kendi Kitabımı Yaz</button>
+          <button type="button" class="tab-btn" data-tab="catalog">Kütüphaneden Seç</button>
+        </div>
+
+        <!-- Tab 1: Custom book -->
+        <form id="custom-book-form" class="slot-tab-content">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cb-title">Kitap Adı *</label>
+              <input id="cb-title" type="text" required placeholder="Örn: Tutunamayanlar" />
+            </div>
+            <div class="form-group">
+              <label for="cb-author">Yazar *</label>
+              <input id="cb-author" type="text" required placeholder="Örn: Oğuz Atay" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cb-pages">Sayfa Sayısı</label>
+              <input id="cb-pages" type="number" min="20" max="2000" value="320" />
+            </div>
+            <div class="form-group">
+              <label for="cb-status">Okuma Durumu</label>
+              <select id="cb-status">
+                <option value="reading">Şu an Okuyorum</option>
+                <option value="read">Okudum ✓</option>
+                <option value="planned">Okuyacağım</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cilt Rengi ve Dokusu</label>
+            <div id="cb-color-swatches" class="color-swatches"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="cb-note">Kısa Notun <span class="optional">(isteğe bağlı)</span></label>
+            <textarea id="cb-note" rows="2" placeholder="Bu kitabı seçme sebebin veya ilk izlenimin..."></textarea>
+          </div>
+
+          <button type="submit" class="primary-gold-btn full-w">Rafa Yerleştir</button>
+        </form>
+
+        <!-- Tab 2: Pick from existing catalog -->
+        <div id="catalog-pick-tab" class="slot-tab-content hidden">
+          <input id="catalog-pick-search" type="search" class="search-input" placeholder="Kütüphane kitaplarında ara (kitap adı veya yazar)..." />
+          <div id="catalog-pick-list" class="pick-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Library Search Overlay -->
+    <div id="search-modal" class="modal-backdrop hidden">
+      <div class="search-modal-card glass-panel">
+        <div class="search-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="global-search-input" type="search" placeholder="Raflarda kitap veya yazar ara... (ör. Sabahattin Ali, Dune, Sapiens)" />
+          <button id="btn-close-search" class="icon-chip">Esc</button>
+        </div>
+        <div id="global-search-results" class="pick-list tall"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
